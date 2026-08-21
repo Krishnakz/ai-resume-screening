@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Screening System</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="background">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+
+    <main class="container">
+
+        <!-- HEADER -->
+
+        <section class="hero">
+
+            <div class="logo">
+                <span>AI</span>
+            </div>
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    GENERATIVE AI • SMART RECRUITMENT
+                </p>
+
+                <h1>
+                    AI Resume
+                    <span>Screening System</span>
+                </h1>
+
+                <p class="subtitle">
+                    Upload candidate resumes, compare them with your job
+                    requirements, and get intelligent AI-powered rankings.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MAIN INPUT CARD -->
+
+        <section class="dashboard-card">
+
+            <div class="card-heading">
+
+                <div>
+                    <p class="section-label">
+                        STEP 01
+                    </p>
+
+                    <h2>
+                        Job Requirements
+                    </h2>
+
+                    <p>
+                        Tell the AI what skills and qualifications you need.
+                    </p>
+                </div>
+
+                <div class="heading-icon">
+                    📋
+                </div>
+
+            </div>
+
+
+            <label for="jobDescription">
+                Job Description
+            </label>
+
+            <textarea
+                id="jobDescription"
+                placeholder="Example:
+
+Python Developer Intern
+
+Required Skills:
+• Python
+• Machine Learning
+• Artificial Intelligence
+• SQL
+• Flask
+• Communication Skills
+
+Paste the complete job description here..."></textarea>
+
+
+            <div class="upload-section">
+
+                <div class="upload-heading">
+
+                    <div>
+
+                        <p class="section-label">
+                            STEP 02
+                        </p>
+
+                        <h2>
+                            Upload Candidate Resumes
+                        </h2>
+
+                    </div>
+
+                    <span class="pdf-badge">
+                        PDF ONLY
+                    </span>
+
+                </div>
+
+
+                <input
+                    type="file"
+                    id="resumeFiles"
+                    accept=".pdf"
+                    multiple
+                    hidden>
+
+
+                <label
+                    for="resumeFiles"
+                    class="upload-box">
+
+                    <div class="upload-icon">
+                        ↑
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Click to upload resumes
+                        </strong>
+
+                        <span>
+                            Select one or multiple PDF files
+                        </span>
+
+                    </div>
+
+                    <div class="browse-btn">
+                        Browse Files
+                    </div>
+
+                </label>
+
+
+                <div id="fileList"></div>
+
+            </div>
+
+
+            <button id="analyzeBtn">
+
+                <span class="button-icon">
+                    ✦
+                </span>
+
+                <span id="buttonText">
+                    Analyze & Rank Candidates
+                </span>
+
+                <span class="button-arrow">
+                    →
+                </span>
+
+            </button>
+
+        </section>
+
+
+        <!-- LOADING -->
+
+        <div id="loading" class="hidden">
+
+            <div class="loading-card">
+
+                <div class="ai-loader">
+
+                    <div class="loader-ring"></div>
+
+                    <div class="loader-icon">
+                        AI
+                    </div>
+
+                </div>
+
+                <h3>
+                    AI is analyzing candidates
+                </h3>
+
+                <p>
+                    Comparing skills, experience and education...
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- RESULTS -->
+
+        <section id="results"></section>
+
+    </main>
+
+
+    <script
+        src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+</body>
+
+</html>
