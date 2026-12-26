@@ -1,8 +1,10 @@
 import os
 import json
+import math
 
 from flask import Flask, render_template, request, jsonify
 from dotenv import load_dotenv
+from werkzeug.exceptions import RequestEntityTooLarge
 from pypdf import PdfReader
 from google import genai
 from google.genai import types
@@ -131,6 +133,12 @@ def analyze_resumes():
             }), 400
 
 
+        # Limit batch work and document prompting; do not accept unbounded workloads.
+        if len(resumes) > 10:
+            return jsonify({"success": False, "error": "Upload at most 10 resumes per batch."}), 400
+        if len(job_description) > 12000:
+            return jsonify({"success": False, "error": "Job description is too long."}), 400
+
         candidates = []
 
 
@@ -202,6 +210,9 @@ def analyze_resumes():
                     resume
                 )
 
+
+                if len(resume_text) > 60000:
+                    raise ValueError("Extracted document text exceeds the processing limit.")
 
                 if not resume_text:
 
@@ -379,9 +390,9 @@ Give a concise 2 to 3 sentence professional summary.
 
 
                 # Convert JSON response
-                result = json.loads(
-                    result_text
-                )
+                result = json.loads(result_text)
+                if not isinstance(result, dict):
+                    raise ValueError("Expected an object from the AI provider.")
 
 
                 # ==========================================
@@ -453,6 +464,8 @@ Give a concise 2 to 3 sentence professional summary.
                     try:
 
                         score = float(value)
+                        if not math.isfinite(score):
+                            return 0
 
                         return round(
                             max(
@@ -516,7 +529,7 @@ Give a concise 2 to 3 sentence professional summary.
 
             except Exception as e:
 
-                error_message = str(e)
+                error_message = "Unable to analyze this document. Please check its format or try again."
 
                 print(
                     f"\nERROR analyzing {filename}:"
@@ -638,9 +651,11 @@ Give a concise 2 to 3 sentence professional summary.
     # SERVER ERROR
     # ==========================================
 
+    except RequestEntityTooLarge:
+        raise
     except Exception as e:
 
-        error_message = str(e)
+        error_message = "Unable to process this request. Please try again."
 
         print(
             "\nSERVER ERROR:"
@@ -707,6 +722,6 @@ if __name__ == "__main__":
 
         port=5000,
 
-        debug=True
+        debug=False
 
     )
